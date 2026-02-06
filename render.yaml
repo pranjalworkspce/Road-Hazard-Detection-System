@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: civicguard-backend
+    env: python
+    buildCommand: "cd backend && pip install -r requirements.txt"
+    startCommand: "cd backend && python -m uvicorn server:app --host 0.0.0.0 --port $PORT"
+    plan: free
+    healthCheckPath: /api/
+    envVars:
+      - key: MONGO_URL
+        value: mongodb+srv://your-mongo-connection-string
+      - key: DB_NAME
+        value: civicguard
+      - key: CORS_ORIGINS
+        value: https://your-frontend-url.vercel.app
